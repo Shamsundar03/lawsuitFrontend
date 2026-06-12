@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
@@ -8,16 +8,19 @@ export function Cases() {
   const navigate = useNavigate();
   const [showAll, setShowAll] = useState(false);
 
-  const cases = [
-    { title: "Personal Injury", value: "personal-injury" },
-    { title: "Auto Accident", value: "auto-accident" },
-    { title: "Wrongful Termination", value: "wrongful-termination" },
-    { title: "Discrimination", value: "discrimination" },
-    { title: "Harassment", value: "harassment" },
-    { title: "Medical Malpractice", value: "medical-malpractice" },
-    { title: "Class Action", value: "class-action" },
-    { title: "Other", value: "other" }
-  ];
+  const [cases, setCases] = useState([]);
+
+useEffect(() => {
+    fetch("http://localhost:8081/api/cases")
+      .then(res => res.json())
+      .then(data => {
+          const activeCases = data.filter(
+              c => c.status === "ACTIVE"
+          );
+
+          setCases(activeCases);
+      });
+}, []);
 
   const visibleCases = showAll ? cases : cases.slice(0, 5);
 
@@ -36,36 +39,44 @@ export function Cases() {
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-        {visibleCases.map((item) => (
-          <Card key={item.value}>
-            <CardContent className="p-6">
+  {visibleCases.map((item) => (
+    <Card key={item.id}>
+      <CardContent className="p-6">
 
-              <h2 className="text-xl font-semibold mb-4">
-                {item.title}
-              </h2>
+        <h2 className="text-xl font-semibold mb-2">
+          {item.title}
+        </h2>
 
-              <div className="flex gap-2">
+        <p className="text-muted-foreground mb-3">
+          {item.description}
+        </p>
 
-                <Button
-                  onClick={() => joinCase(item.value)}
-                >
-                  Join Case
-                </Button>
+        <p className="text-sm mb-4">
+          Type: {item.caseType}
+        </p>
 
-                <Button
-                  variant="outline"
-                  onClick={() => navigate("/contact")}
-                >
-                  Contact Us
-                </Button>
+        <div className="flex gap-2">
 
-              </div>
+          <Button
+            onClick={() => joinCase(item.caseType)}
+          >
+            Join Case
+          </Button>
 
-            </CardContent>
-          </Card>
-        ))}
+          <Button
+            variant="outline"
+            onClick={() => navigate("/contact")}
+          >
+            Contact Us
+          </Button>
 
-      </div>
+        </div>
+
+      </CardContent>
+    </Card>
+  ))}
+
+</div>
 
       {!showAll && (
         <div className="text-center mt-8">

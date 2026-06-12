@@ -1,4 +1,4 @@
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation, Navigate } from "react-router-dom";
 import {
   LayoutDashboard,
   FileText,
@@ -9,6 +9,11 @@ import {
 
 export default function AdminLayout() {
   const location = useLocation();
+  const isAdmin = localStorage.getItem("admin");
+
+if (isAdmin !== "true") {
+  return <Navigate to="/login" replace />;
+}
 
   const logout = () => {
     localStorage.removeItem("admin");

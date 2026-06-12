@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router';
+import { Link, useParams } from 'react-router-dom';
 import { Button } from '../ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
@@ -419,7 +419,7 @@ export function LawsuitDetail() {
             {/* Sidebar */}
             <div className="space-y-6">
               {/* CTA Card */}
-              <Card className="sticky top-6 border-2 border-primary">
+             <Card className="border-2 border-primary">
                 <CardHeader className="text-center">
                   <Badge className="mb-2 mx-auto">Free Consultation</Badge>
                   <CardTitle className="text-2xl">Ready to Fight for Your Rights?</CardTitle>

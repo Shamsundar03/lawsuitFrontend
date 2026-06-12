@@ -15,6 +15,10 @@ import Dashboard from "../admin/Dashboard";
 import AdminCases from "../admin/AdminCases";
 import ContactRequests from "../admin/contactRequest";
 
+import ProtectedRoute from "../admin/ProtectedRoute";
+import ForgotPassword from "../admin/ForgotPassword";
+import VerifyOtp from "../admin/VerifyOtp";
+import ResetPassword from "../admin/ResetPassword";
 export const router = createBrowserRouter([
   {
     path: "/",
@@ -24,7 +28,10 @@ export const router = createBrowserRouter([
       { path: "about", Component: About },
       { path: "cases", Component: Cases },
       { path: "active-lawsuits", Component: ActiveLawsuits },
-      { path: "active-lawsuits/:lawsuitId", Component: LawsuitDetail },
+      {
+        path: "active-lawsuits/:lawsuitId",
+        Component: LawsuitDetail,
+      },
       { path: "contact", Component: Contact },
     ],
   },
@@ -36,11 +43,24 @@ export const router = createBrowserRouter([
 
   {
     path: "/admin",
-    Component: AdminLayout,
+    element: (
+      <ProtectedRoute>
+        <AdminLayout />
+      </ProtectedRoute>
+    ),
     children: [
-      { path: "dashboard", Component: Dashboard },
-      { path: "cases", Component: AdminCases },
-      { path: "contact-requests", Component: ContactRequests },
+      {
+        path: "dashboard",
+        Component: Dashboard,
+      },
+      {
+        path: "cases",
+        Component: AdminCases,
+      },
+      {
+        path: "contact-requests",
+        Component: ContactRequests,
+      },
     ],
   },
 
@@ -48,4 +68,17 @@ export const router = createBrowserRouter([
     path: "*",
     Component: NotFound,
   },
+  {
+  path: "/forgot-password",
+  Component: ForgotPassword,
+},
+{
+  path: "/verify-otp",
+  Component: VerifyOtp,
+},
+
+{
+  path: "/reset-password",
+  Component: ResetPassword,
+},
 ]);

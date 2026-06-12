@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-
 interface Contact {
   id: number;
   firstName: string;
@@ -9,6 +8,7 @@ interface Contact {
   phone: string;
   caseType: string;
   message: string;
+  reviewed?: boolean;
 }
 
 export default function ContactRequests() {
@@ -56,6 +56,17 @@ ${c.message}`
       console.error(error);
     }
   };
+  const markReviewed = async (id: number) => {
+  try {
+    await axios.put(
+      `http://localhost:8081/api/contacts/${id}/review`
+    );
+
+    fetchContacts();
+  } catch (error) {
+    console.error(error);
+  }
+};
 
   const handleDelete = async (id: number) => {
     try {
@@ -92,7 +103,8 @@ ${c.message}`
               <th className="p-4 text-left">Name</th>
               <th className="p-4 text-left">Email</th>
               <th className="p-4 text-left">Phone</th>
-              <th className="p-4 text-left">Case Type</th>
+            <th className="p-4 text-left">Case Type</th>
+              <th className="p-4 text-left">Status</th>
               <th className="p-4 text-left">Actions</th>
             </tr>
           </thead>
@@ -116,6 +128,17 @@ ${c.message}`
                     {c.caseType}
                   </span>
                 </td>
+                <td className="p-4">
+  {c.reviewed ? (
+    <span className="text-green-600 font-semibold">
+      ✅ Reviewed
+    </span>
+  ) : (
+    <span className="text-yellow-600 font-semibold">
+      ⏳ Pending
+    </span>
+  )}
+</td>
 
                 <td className="p-4 flex gap-2">
                   <button
@@ -124,6 +147,17 @@ ${c.message}`
                   >
                     View
                   </button>
+                  <button
+  onClick={() => markReviewed(c.id)}
+  disabled={c.reviewed}
+  className={`px-3 py-1 text-sm text-white rounded ${
+    c.reviewed
+      ? "bg-green-500 cursor-not-allowed"
+      : "bg-yellow-500 hover:bg-yellow-600"
+  }`}
+>
+  {c.reviewed ? "Reviewed" : "Review"}
+</button>
 
                   <button
                     onClick={() => handleDelete(c.id)}
